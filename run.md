@@ -8,8 +8,21 @@
 | Model | DeepSeek V4.1 Flash 1214, official `deepseek-flash` route, `max` |
 | Environment | Linux, LibreWolf 160.0, Mesa llvmpipe software rendering, 1920×1080 viewport |
 | Renderer | Single HTML, WebGL2, instanced procedural geometry, adaptive internal resolution |
-| Draft / review durations | 1 h 12 min 20 s / 15 min 03 s |
+| Phase durations | Draft 1 h 12 min 20 s / review 15 min 03 s / revision 19 min 33 s |
 | Reference | [Metropolis Bench](https://github.com/2youg1/metropolis-bench), [1017 result archive](https://github.com/2youg1/metropolis-bench-results-deepseek-v41-flash-20261207/blob/0d0be8df45df9391f71bb96d8e56da413739f229/run.md) |
+
+## Timing and API cost
+
+| Phase | Elapsed | Successful requests | Uncached input | Cached input | Output | API estimate (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| Draft | 1:12:20 | 320 | 154,745 | 101,662,080 | 522,135 | 0.641479 |
+| Review | 0:15:03 | 67 | 64,843 | 3,623,424 | 72,618 | 0.064168 |
+| Revision | 0:19:33 | 87 | 55,716 | 62,395,008 | 103,821 | 0.257835 |
+| Total | 1:46:56 | 474 | 275,304 | 167,680,512 | 698,574 | 0.963482 |
+
+The sum is 6,416.079 seconds, excluding handoffs and operator replay/audit. Wall time from draft start to revision delivery, including handoffs, was 1:50:37. The revision also recorded two HTTP 400 attempts; the token totals above describe successful requests. Two preflight requests (USD 0.000172 estimated) are excluded. The [DeepSeek off-peak rate card](https://api-docs.deepseek.com/quick_start/pricing/) was applied at USD 0.15 / 0.003 / 0.60 per million uncached input / cached input / output tokens. Reasoning tokens are already included in output.
+
+**Observed DeepSeek dashboard spend:** CNY 6.42 for the relevant 1214 API key on the dashboard date 2026-12-15; the comparable 1017 key row shows CNY 4.83 on 2026-12-07, versus CNY 4.95 for the whole day. The dashboard figures are key/day aggregates supplied by the operator; they do not allocate the charged amount by phase or exclude preflight and any other calls on that key. The USD figures above are separate token-based estimates, not an exchange-rate conversion. Dashboard screenshots and key identifiers are not published.
 
 ## Original deliverables
 
