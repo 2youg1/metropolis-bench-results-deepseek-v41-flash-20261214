@@ -1,0 +1,3 @@
+*.html -text
+*.md -text
+SHA256SUMS -text
